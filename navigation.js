@@ -13,10 +13,18 @@ function setMenuOpen(open) {
   menuButton.querySelector('path').setAttribute('d', open ? 'M5 5l14 14M19 5L5 19' : 'M2 5h20M2 12h20M2 19h20');
 }
 
+const call = document.createElement('a');
+call.className = 'menu-primary';
+call.href = 'tel:+18602460886';
+call.textContent = 'Call the shop';
 let scrollPosition;
 function openMenu(event) {
   dialog.classList.toggle('pointer-open', event.detail > 0);
   scrollPosition = { left: window.scrollX, top: window.scrollY, behavior: 'instant' };
+  const rect = menuButton.getBoundingClientRect();
+  dialog.style.setProperty('--close-x', (rect.left + rect.width / 2) + 'px');
+  dialog.style.setProperty('--close-y', (rect.top + rect.height / 2) + 'px');
+  bar.querySelector('nav').append(call);
   header.style.height = header.offsetHeight + 'px';
   document.documentElement.classList.add('menu-open');
   dialog.append(bar);
@@ -28,6 +36,7 @@ function openMenu(event) {
 function closeMenu() {
   if (!dialog.open) return;
   dialog.close();
+  call.remove();
   header.prepend(bar);
   setMenuOpen(false);
   header.style.height = '';

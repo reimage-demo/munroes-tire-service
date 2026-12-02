@@ -327,3 +327,21 @@ main p a:not(.button) { color: #214e84; font-weight: 600; }
 .mobile-menu .menu-toggle { appearance: none; border: 0; box-shadow: none; background: transparent; -webkit-tap-highlight-color: transparent; }
 .mobile-menu .menu-toggle:focus { outline: none; }
 .mobile-menu:not(.pointer-open) .menu-toggle:focus-visible { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 24px 2px; background-position: center bottom 4px; }
+
+
+.mobile-menu nav a { text-decoration: none; text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-skip-ink: auto; }
+.mobile-menu nav a:not(.menu-primary):hover { text-decoration: none; }
+@media (hover: hover) {
+  .mobile-menu nav a:not(.menu-primary):hover { text-decoration: underline; text-underline-offset: .2em; }
+}
+.mobile-menu nav .menu-primary:is(a,button) {
+  display: inline-grid; place-items: center; justify-self: center; align-self: center;
+  width: fit-content; max-width: 100%; min-height: 44px; box-sizing: border-box;
+  padding: 6px 20px; margin-top: 8px; border: 0; border-radius: 30px;
+  background: var(--yellow); color: var(--navy) !important; text-align: center; white-space: normal;
+  overflow-wrap: anywhere; text-decoration: none !important; box-shadow: none;
+}
+.mobile-menu nav .menu-primary:is(:hover,:active) { background: color-mix(in srgb, var(--yellow) 87%, black); }
+
+.mobile-menu .menu-toggle { position:absolute; left:var(--close-x); top:var(--close-y); transform:translate(-50%,-50%); }
+.mobile-menu .menu-toggle + nav { grid-row:2; }
