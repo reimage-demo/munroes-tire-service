@@ -14,7 +14,8 @@ function setMenuOpen(open) {
 }
 
 let scrollPosition;
-function openMenu() {
+function openMenu(event) {
+  dialog.classList.toggle('pointer-open', event.detail > 0);
   scrollPosition = { left: window.scrollX, top: window.scrollY, behavior: 'instant' };
   header.style.height = header.offsetHeight + 'px';
   document.documentElement.classList.add('menu-open');
@@ -36,7 +37,7 @@ function closeMenu() {
 }
 
 menuButton.hidden = false;
-menuButton.addEventListener('click', () => dialog.open ? closeMenu() : openMenu());
+menuButton.addEventListener('click', event => dialog.open ? closeMenu() : openMenu(event));
 dialog.addEventListener('cancel', event => {
   event.preventDefault();
   closeMenu();
@@ -45,6 +46,7 @@ dialog.addEventListener('click', event => {
   if (event.target.closest('a[href]')) closeMenu();
 });
 dialog.addEventListener('keydown', event => {
+  dialog.classList.remove('pointer-open');
   if (event.key !== 'Tab') return;
   const links = bar.querySelectorAll('a[href]');
   const first = links[0];

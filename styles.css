@@ -323,3 +323,6 @@ main p a:not(.button) { color: #214e84; font-weight: 600; }
 @media (hover: hover) {
   a[href]:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 }
+
+.mobile-menu .menu-toggle { appearance: none; border: 0; box-shadow: none; background: transparent; -webkit-tap-highlight-color: transparent; }
+.mobile-menu.pointer-open .menu-toggle:focus { outline: none; }
