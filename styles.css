@@ -325,4 +325,5 @@ main p a:not(.button) { color: #214e84; font-weight: 600; }
 }
 
 .mobile-menu .menu-toggle { appearance: none; border: 0; box-shadow: none; background: transparent; -webkit-tap-highlight-color: transparent; }
-.mobile-menu.pointer-open .menu-toggle:focus { outline: none; }
+.mobile-menu .menu-toggle:focus { outline: none; }
+.mobile-menu:not(.pointer-open) .menu-toggle:focus-visible { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 24px 2px; background-position: center bottom 4px; }
