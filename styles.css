@@ -37,7 +37,7 @@ body {
   margin-inline: auto;
 }
 img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; text-underline-offset: 0.2em; }
+a { color: inherit; text-decoration: none; text-underline-offset: 0.35em; }
 
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .skip { position: absolute; translate: 0 -150%; background: white; padding: 10px; z-index: 1; }
@@ -54,7 +54,7 @@ header, footer { background: var(--navy); color: white; }
 .skip:focus { z-index: 5; }
 .bar nav, .legal-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; }
 .bar nav { gap: 4px; }
-.bar nav a { padding: 10px 16px; text-underline-offset: 0.35em; }
+.bar nav a { padding: 10px 16px; }
 nav a, .bar a, address a, footer a, .button { text-decoration: none; font-weight: 600; }
 h1, h2, caption, figcaption { font-family: var(--display); }
 h1, h2, p, figure { margin: 0; }
@@ -70,6 +70,10 @@ h1 { font-size: clamp(4rem,7.7vw,8rem); line-height: .91; letter-spacing: -.035e
 .building { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 .button { display: inline-block; padding: 12px 22px; border-radius: 30px; background: var(--navy); color: white; }
 .button:hover { background: var(--blue); }
+.button[href^="tel:"]:is(:hover, :focus-visible, :active) {
+  background: white; color: var(--navy); text-decoration: none;
+  box-shadow: inset 0 0 0 2px var(--navy);
+}
 .visit { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; margin-top: 48px; padding: clamp(26px,4vw,56px); border-radius: 24px; background: #eff3fa; }
 .visit h2 { font-size: clamp(2.5rem,4vw,3.7rem); }
 address { font-style: normal; margin: 22px 0; display: grid; gap: 12px; }
@@ -201,6 +205,10 @@ main p a:not(.button) { color: #214e84; font-weight: 600; }
 }
 
 @media (max-width: 960px) {
+  .hero-copy { text-align: center; }
+  .hero-copy p { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-services { font-size: .9375rem; }
   html {
     --menu-logo-width: 142px;
     --header-height: calc(var(--menu-logo-width) * 184 / 428 + 20px + env(safe-area-inset-top));
