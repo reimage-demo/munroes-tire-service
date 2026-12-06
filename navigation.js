@@ -17,6 +17,9 @@ const call = document.createElement('a');
 call.className = 'menu-primary';
 call.href = 'tel:+18602460886';
 call.textContent = 'Call the shop';
+const credit = document.createElement('p');
+credit.className = 'menu-credit';
+credit.innerHTML = '<span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a>';
 let scrollPosition;
 function openMenu(event) {
   dialog.classList.toggle('pointer-open', event.detail > 0);
@@ -24,7 +27,7 @@ function openMenu(event) {
   const rect = menuButton.getBoundingClientRect();
   dialog.style.setProperty('--close-x', (rect.left + rect.width / 2) + 'px');
   dialog.style.setProperty('--close-y', (rect.top + rect.height / 2) + 'px');
-  bar.querySelector('nav').append(call);
+  bar.querySelector('nav').append(call, credit);
   header.style.height = header.offsetHeight + 'px';
   document.documentElement.classList.add('menu-open');
   dialog.append(bar);
@@ -37,6 +40,7 @@ function closeMenu() {
   if (!dialog.open) return;
   dialog.close();
   call.remove();
+  credit.remove();
   header.prepend(bar);
   setMenuOpen(false);
   header.style.height = '';
