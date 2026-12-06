@@ -3,6 +3,24 @@ const bar = menuButton.parentElement;
 const header = bar.closest('header');
 const mobile = window.matchMedia('(max-width: 960px)');
 const dialog = document.createElement('dialog');
+// Row-top coordinates in CSS pixels, measured from the visible viewport.
+const rowPositions = [[667, 60], [750, 99], [812, 140], [844, 163], [932, 230]];
+function alignFirstMenuRow() {
+  if (!dialog.open) return;
+  const area = dialog.querySelector('.bar .menu-toggle + nav');
+  const height = dialog.getBoundingClientRect().height;
+  let top = rowPositions[0][1];
+  for (let i = 1; i < rowPositions.length; i++) {
+    const [low, start] = rowPositions[i - 1];
+    const [high, end] = rowPositions[i];
+    const fraction = Math.max(0, Math.min(1, (height - low) / (high - low)));
+    top += fraction * (end - start);
+  }
+  const space = Math.max(0, top - area.getBoundingClientRect().top);
+  area.style.setProperty('--menu-leading-space', space + 'px');
+}
+const rowObserver = new ResizeObserver(alignFirstMenuRow);
+rowObserver.observe(dialog);
 dialog.className = 'mobile-menu';
 dialog.setAttribute('aria-label', 'Main menu');
 header.append(dialog);
@@ -33,6 +51,9 @@ function openMenu(event) {
   dialog.append(bar, credit);
   setMenuOpen(true);
   dialog.showModal();
+  alignFirstMenuRow();
+  rowObserver.observe(dialog.querySelector('.bar .menu-toggle + nav'), {box: 'border-box'});
+  dialog.querySelector('.bar .menu-toggle + nav').scrollTop = 0;
   menuButton.focus({ preventScroll: true });
 }
 

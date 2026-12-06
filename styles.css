@@ -437,3 +437,22 @@ dialog.mobile-menu[open] { display: grid; grid-template-rows: minmax(0, 1fr) aut
 dialog.mobile-menu[open] .bar { min-height: 0; padding-bottom: 0; }
 dialog.mobile-menu[open] nav > .menu-primary:last-child { margin-bottom: 0; }
 dialog.mobile-menu[open] .bar .menu-toggle + nav { min-height: 0; padding-bottom: clamp(12px, calc(10dvh - 38px), 44px); }
+
+/* Keep the first link at the shared viewport coordinate on every page. */
+dialog.mobile-menu[open] .bar .menu-toggle + nav { padding-top: 0; }
+dialog.mobile-menu[open] .bar .menu-toggle + nav::before {
+  content: "";
+  display: block;
+  flex: 0 0 var(--menu-leading-space, 0px);
+}
+dialog.mobile-menu[open] nav > a:first-child { margin-top: 0; }
+dialog.mobile-menu[open] .menu-toggle, dialog.mobile-menu[open] .menu-toggle:is(:hover, :active, :focus, :focus-visible) {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+dialog.mobile-menu[open] .menu-toggle:focus-visible { color: var(--yellow); }
+dialog.mobile-menu[open] .menu-toggle:focus-visible path { stroke-width: 3; }
