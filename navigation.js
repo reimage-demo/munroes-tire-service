@@ -27,10 +27,10 @@ function openMenu(event) {
   const rect = menuButton.getBoundingClientRect();
   dialog.style.setProperty('--close-x', (rect.left + rect.width / 2) + 'px');
   dialog.style.setProperty('--close-y', (rect.top + rect.height / 2) + 'px');
-  bar.querySelector('nav').append(call, credit);
+  bar.querySelector('nav').append(call);
   header.style.height = header.offsetHeight + 'px';
   document.documentElement.classList.add('menu-open');
-  dialog.append(bar);
+  dialog.append(bar, credit);
   setMenuOpen(true);
   dialog.showModal();
   menuButton.focus({ preventScroll: true });
@@ -61,7 +61,7 @@ dialog.addEventListener('click', event => {
 dialog.addEventListener('keydown', event => {
   dialog.classList.remove('pointer-open');
   if (event.key !== 'Tab') return;
-  const links = bar.querySelectorAll('a[href]');
+  const links = dialog.querySelectorAll('a[href]');
   const first = links[0];
   const last = links[links.length - 1];
   if (event.shiftKey && document.activeElement === first) {
